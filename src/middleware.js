@@ -19,7 +19,8 @@ const middleware = (req) => {
   const userAgent = req.headers.get("user-agent") || "";
   const isBot = botUserAgents.some(bot => userAgent.includes(bot));
 
-  if (pathname.startsWith("/api/disease-admin/")) {
+  const isFaqApi = pathname === "/api/faq" || pathname === "/api/faq/";
+  if (pathname.startsWith("/api/disease-admin/") || (isFaqApi && req.method !== "GET")) {
     return clerkMiddleware()(req);
   }
 

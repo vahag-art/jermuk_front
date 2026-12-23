@@ -1,8 +1,13 @@
 import { getData, createData, updateData, deleteData } from "@/helpers/db.js";
+import { getAuth } from "@clerk/nextjs/server";
 
 export default async function handler(req, res) {
   const { method, query } = req;
   const { id } = query;
+
+  if (["POST", "PUT", "DELETE"].includes(method) && !getAuth(req).userId) {
+    return res.status(401).json({ error: "Sign in required." });
+  }
 
   switch (method) {
     case "GET":
