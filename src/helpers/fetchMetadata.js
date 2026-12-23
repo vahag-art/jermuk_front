@@ -18,6 +18,13 @@ const blogMetaTitle = {
   hy: "Բլոգ | Առողջություն, ճամփորդություն և Ջերմուկի մշակութային տեսարժան վայրեր | Moselle Armenia",
 };
 
+
+const faqMetaTitle = {
+  en: "FAQ | Moselle Armenia Hotel & SPA in Jermuk Resort",
+  ru: "ЧЗВ | Мозель Армения Отель & СПА на курорте Джермук",
+  hy: "ՀՏՀ | Moselle Armenia հյուրանոց և սպա Ջերմուկում",
+};
+
 const contactMetaTitle = {
   en: "Contact Us | Moselle Armenia Hotel & SPA in Jermuk Resort",
   ru: "Контакты | Мозель Армения Отель & СПА на курорте Джермук",
@@ -42,6 +49,11 @@ const contactMetaTitle = {
         ru: "Будьте в курсе событий вместе с блогом Мозель Армения. Откройте для себя статьи о здоровье, спа-процедурах, советах по путешествиям и культурных особенностях курорта Джермук и не только.", 
         hy: "Հետևե՛ք իրադարձություններին Moselle Armenia հյուրանոցի բլոգում: Ընթերցե՛ք հոդվածներ առողջության, սպա պրոցեդուրաների, Ջերմուկի մշակութային առանձնահատկությունների մասին, խորհուրդներ Ջերմուկում հանգստանալու վերաբերյալ:"
     }
+    const faqMetaDesc = {
+        en: "Freqently asked questions Moselle Armenia Hotel & SPA. ", 
+        ru: "Часто задаваемые вопросы Мозель Армения Отель & СПА.", 
+        hy: "Հաճախակի տրվող հարցեր Moselle Armenia հյուրանոցի և բուժական սպա կենտրոնի հետ:"
+} 
 
     const contactMetaDesc = {
         en: "Get in touch with Moselle Armenia Hotel & SPA. Find our location in Jermuk Resort, phone number, email, and contact form for reservations, inquiries, and spa bookings.", 
@@ -109,6 +121,13 @@ export async function fetchMetadata({ pathname, locale = "hy" }) {
       return {
         title: contactMetaTitle[locale],
         description: contactMetaDesc[locale],
+      };
+    }
+	
+    if (pathname.includes("/faqMain")) {
+      return {
+        title: faqMetaTitle[locale],
+        description: faqMetaDesc[locale],
       };
     }
 

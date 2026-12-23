@@ -34,6 +34,10 @@ const translations = {
       readMore: "Read more",
       letsTalk : "Let's talk",
       contact : "Contact",
+      diseases   : "Diseases",
+      diseases_  : "Health Guide",
+      faq : "Faq",
+      faq_ : "Frequently Asked Questions",
       booking : "Booking",
       bookingTitle: "Online reservation Moselle Armenia Wellness & Medical SPA, Jermuk - Official Site",
       homeTitle: "Moselle Armenia Wellness & Medical SPA, Jermuk - Official Site",
@@ -54,6 +58,11 @@ const translations = {
       menuBlog: "Blog",
 	  menuOffers: "Special Offer",
       menuBooking: "Booking",
+      menuFaq: "Faq",
+      menuHealthGuide: "Health Guide",
+      healthGuideUnavailable: "The health guide is temporarily unavailable.",
+      healthGuideEmpty: "No categories yet.",
+      healthGuideCategoryEmpty: "No conditions in this category yet.",
       mnenuContact: "Contact",
 
 
@@ -108,6 +117,10 @@ const translations = {
       readMore: "Подробнее",
       letsTalk : "Обращайтесь к нам",
       contact : "Контакты",
+	  diseases   : "Болезни",
+      diseases_  : "Справочник здоровья",
+      faq : "Ч.З.В.",
+      faq_ : "Часто задаваемые вопросы",
       booking : "Бронирование",
       bookingTitle: "Бронирование номеров онлайн в Moselle Armenia Wellness & Medical SPA, Джермук - Официальный Сайт",
       homeTitle: "Moselle Armenia Wellness & Medical SPA, Джермук - Официальный Сайт",
@@ -128,6 +141,11 @@ const translations = {
       menuBlog: "Блог",
 	  menuOffers: "Специальное Предложение",
       menuBooking: "Бронирование",
+	  menuFaq: "Ч.З.В.",
+      menuHealthGuide: "Справочник здоровья",
+      healthGuideUnavailable: "Справочник здоровья временно недоступен.",
+      healthGuideEmpty: "Категорий пока нет.",
+      healthGuideCategoryEmpty: "В этой категории пока нет заболеваний.",
       mnenuContact: "Контакты",
 
 
@@ -182,6 +200,10 @@ const translations = {
       readMore: "Ավելին",
       letsTalk : "Կապվեք մեզ հետ",
       contact : "Կոնտակտներ",
+	  diseases   : "Հիվանդություններ",
+      diseases_  : "Առողջության ուղեցույց",	  
+	  faq : "Հ.Տ.Հ.",
+	  faq_ : "Հաճախ տրվող հարցեր",
       booking : "Ամրագրում",
       bookingTitle: "Առցանց ամրագրում Moselle Armenia Wellness & Medical SPA, Jermuk - Պաշտոնական կայք",
       homeTitle: "Moselle Armenia Wellness & Medical SPA, Jermuk - Պաշտոնական կայք",
@@ -203,6 +225,11 @@ const translations = {
       menuOffers: "Հատուկ Առաջարկ",
 	  
       menuBooking: "Ամրագրում",
+      menuFaq: "Հ.Տ.Հ.",
+      menuHealthGuide: "Առողջության ուղեցույց",
+      healthGuideUnavailable: "Առողջության ուղեցույցը ժամանակավորապես հասանելի չէ։",
+      healthGuideEmpty: "Կատեգորիաներ դեռ չկան։",
+      healthGuideCategoryEmpty: "Այս կատեգորիայում դեռ հիվանդություններ չկան։",
       mnenuContact: "Կապ",
 
 

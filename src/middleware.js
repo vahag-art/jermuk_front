@@ -19,6 +19,10 @@ const middleware = (req) => {
   const userAgent = req.headers.get("user-agent") || "";
   const isBot = botUserAgents.some(bot => userAgent.includes(bot));
 
+  if (pathname.startsWith("/api/disease-admin/")) {
+    return clerkMiddleware()(req);
+  }
+
   const isAPI = pathname.startsWith("/api");
   const isStatic = pathname.startsWith("/_next") || pathname.match(/\.(js|css|png|jpg|jpeg|svg|webp|woff2?|ttf|ico)$/);
 

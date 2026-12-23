@@ -86,6 +86,7 @@ function Navbar() {
     { label: translations[currentLocale].menuOffers, link: `${prefix}/offers` },
 	
     { label: translations[currentLocale].menuBooking, link: `${prefix}/booking` },
+    { label: translations[currentLocale].menuFaq, link: `${prefix}/faq` },
     { label: translations[currentLocale].mnenuContact, link: `${prefix}/contact` },
   ];
 

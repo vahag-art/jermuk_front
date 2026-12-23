@@ -98,6 +98,10 @@ export const NavbarItems = [
         link : "/blog",
     },
     {
+        label: "Faq",
+        link : "/faq",
+    },	
+    {
         label: "Contact",
         link : "/contact",
     },
@@ -139,6 +143,11 @@ export const adminNavbarItems = [
         name: "Blog",
         link: "blog"
     },
+    {
+        name: "Faq",
+        link: "faq"
+    },
+    { name: "Diseases", link: "disease" },	
     {
         name: "Contact",
         link: "contact"
