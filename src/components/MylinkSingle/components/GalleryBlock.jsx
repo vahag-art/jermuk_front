@@ -30,7 +30,7 @@ function GalleryBlock({ gallery }) {
           autoplay: true,
           autoplaySpeed: 1000,
           autoplayTimeout: 1000,
-          smartSpeed: 450, 
+          smartSpeed: 450,
           nav: true,
           navText: ["<i class='ion-chevron-left'></i>", "<i class='ion-chevron-right'></i>"],
           navContainer: '.owl-nav-custom-all',

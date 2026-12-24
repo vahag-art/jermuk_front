@@ -2215,7 +2215,7 @@ border: none;
 background: none;
 }
 
-.panel-group .panel .panel-heading h4 a {
+.panel-group .panel .panel-heading :is(h2, h3, h4) a {
 display: block;
 background: none;
 padding: 15px;
@@ -2226,8 +2226,8 @@ padding: 15px;
         transition: 0.15s all ease-in-out;
 }
 
-.panel-group .panel .panel-heading h4 a:hover,
-.panel-group .panel .panel-heading h4 a:not(.collapsed) {
+.panel-group .panel .panel-heading :is(h2, h3, h4) a:hover,
+.panel-group .panel .panel-heading :is(h2, h3, h4) a:not(.collapsed) {
 background: none;
 -webkit-transition: 0.15s all ease-in-out;
    -moz-transition: 0.15s all ease-in-out;
@@ -2236,7 +2236,7 @@ background: none;
         transition: 0.15s all ease-in-out;
 }
 
-.panel-group .panel .panel-heading h4 a:not(.collapsed) i:before {
+.panel-group .panel .panel-heading :is(h2, h3, h4) a:not(.collapsed) i:before {
 content: "\f209";
 font-family: "Ionicons";
 }
@@ -2246,7 +2246,7 @@ font-size: 15px;
 padding-right: 10px;
 }
 
-.panel-group .panel .panel-heading h4 a i {
+.panel-group .panel .panel-heading :is(h2, h3, h4) a i {
 position: relative;
 display: block;
 top: 6px;

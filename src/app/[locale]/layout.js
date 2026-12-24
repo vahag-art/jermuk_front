@@ -6,6 +6,19 @@ import Pwp from "@/helpers/pwp";
 import { ClerkProvider } from "@clerk/nextjs";
  
 
+const siteUrl = "https://mosellearmenia.com";
+const localeUrls = { hy: siteUrl + "/", en: siteUrl + "/en", ru: siteUrl + "/ru" };
+
+export async function generateMetadata({ params }) {
+  const { locale } = await params;
+  return {
+    alternates: {
+      canonical: localeUrls[locale] ?? localeUrls.hy,
+      languages: { ...localeUrls, "x-default": localeUrls.hy },
+    },
+  };
+}
+
 export default function Layout({ children, locale }) {
   return (
     <>    

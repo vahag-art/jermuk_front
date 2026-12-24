@@ -3,7 +3,7 @@ import { useEffect, useState } from "react";
 
 import GalleryBlock from "./GalleryBlock"; // This will be your custom gallery renderer
 
-function Content({ descriptionHtml = "", gallery = [] , img="", offer, title=""}) {
+function Content({ descriptionHtml = "", gallery = [] , img="",  offer, title=""}) {
   // Replace [gallery] with a unique placeholder
   const parts = descriptionHtml.split("[gallery]");
 
@@ -51,7 +51,7 @@ function Content({ descriptionHtml = "", gallery = [] , img="", offer, title=""}
 				  
                   <div className="box-img" style={{'padding-bottom':'20px'}}>
                     <div className="img-fullwidth-all">
-                      <img alt={`title`} src={img} />
+                      <img alt={`title`} src={img}  />
                     </div> 
                   </div>				
 
