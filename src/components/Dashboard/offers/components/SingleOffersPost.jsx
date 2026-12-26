@@ -11,6 +11,9 @@ import Editor from "../../../../helpers/Editor";
 export default function SingleOffersPost() {
   const [offers, setOffers] = useState(null);
   const [loading, setLoading] = useState(true);
+  const [uploads, setUploads] = useState({});
+  const [uploadErrors, setUploadErrors] = useState({});
+  const isUploading = Object.values(uploads).some(Boolean);
   const [activeLang, setActiveLang] = useState("en");
   const pathname = usePathname();
   const router = useRouter();
@@ -80,52 +83,39 @@ export default function SingleOffersPost() {
   const handleImageUpload = async (field, file) => {
     if (!file) return;
 
-    const reader = new FileReader();
-    reader.readAsDataURL(file);
-    reader.onloadend = async () => {
-      try {
-        const response = await fetch("/api/upload", {
-          method: "POST",
-          headers: { "Content-Type": "application/json" },
-          body: JSON.stringify({ image: reader.result }),
-        });
-
-        const data = await response.json();
-        if (response.ok) {
-          setOffers((prevOffers) => ({
-            ...prevOffers,
-            [field]: data.url,
-          }));
-        }
-      } catch (error) {
-        console.error("Error uploading image:", error);
+    setUploads((previous) => ({ ...previous, [field]: true }));
+    setUploadErrors((previous) => ({ ...previous, [field]: "" }));
+    try {
+      if (file.size > 3 * 1024 * 1024) {
+        throw new Error("Choose an image up to 3 MB.");
       }
-    };
-  };
 
-  const handleGalleryUpload = async (file) => {
-    if (!file) return;
-    const reader = new FileReader();
-    reader.readAsDataURL(file);
-    reader.onloadend = async () => {
-      try {
-        const response = await fetch("/api/upload", {
-          method: "POST",
-          headers: { "Content-Type": "application/json" },
-          body: JSON.stringify({ image: reader.result }),
-        });
+      const image = await new Promise((resolve, reject) => {
+        const reader = new FileReader();
+        reader.onload = () => resolve(reader.result);
+        reader.onerror = () => reject(new Error("Could not read the image."));
+        reader.readAsDataURL(file);
+      });
 
-        const data = await response.json();
-        if (response.ok) {
-          setOffers((prevOffers) => ({
-            ...prevOffers,
-            gallery: [...prevOffers.gallery, data.url],
-          }));
-        }
-      } catch (error) {
-        console.error("Error uploading gallery image:", error);
+      const response = await fetch("/api/upload", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ image }),
+      });
+      const data = await response.json().catch(() => ({}));
+      if (!response.ok || !data.url) {
+        throw new Error(data.error || "Could not upload the image.");
       }
-    };
+
+      setOffers((previous) => ({
+        ...previous,
+        [field]: field === "gallery" ? [...(previous.gallery ?? []), data.url] : data.url,
+      }));
+    } catch (error) {
+      setUploadErrors((previous) => ({ ...previous, [field]: error.message }));
+    } finally {
+      setUploads((previous) => ({ ...previous, [field]: false }));
+    }
   };
 
   const handleRemoveGalleryImage = (index) => {
@@ -138,6 +128,7 @@ export default function SingleOffersPost() {
   };
 
   const handleSubmit = async () => {
+    if (isUploading) return;
     if (!offers.mainImg || !offers.alias?.trim()) {
       alert("Add a main image and an alias before saving.");
       return;
@@ -269,7 +260,12 @@ export default function SingleOffersPost() {
                   <div>
                     {offers?.mainImg && <img src={offers.mainImg} alt="Main" className="img-preview" />}
                   </div>
-                  <input type="file" style={{ marginTop: "20px" }} accept="image/*" onChange={(e) => handleImageUpload("mainImg", e.target.files[0])} />
+                  <input type="file" style={{ marginTop: "20px" }} accept="image/*" aria-label="Main Image" disabled={uploads.mainImg} onChange={(e) => {
+                    handleImageUpload("mainImg", e.target.files[0]);
+                    e.target.value = "";
+                  }} />
+                  {uploads.mainImg && <p role="status">Uploading image…</p>}
+                  {uploadErrors.mainImg && <p role="alert">{uploadErrors.mainImg}</p>}
                 </div>
 				
                 <div className="section">
@@ -277,7 +273,12 @@ export default function SingleOffersPost() {
                   <div>
                     {offers?.mainImgen && <img src={offers.mainImgen} alt="Main" className="img-preview" />}
                   </div>
-                  <input type="file" style={{ marginTop: "20px" }} accept="image/*" onChange={(e) => handleImageUpload("mainImgen", e.target.files[0])} />
+                  <input type="file" style={{ marginTop: "20px" }} accept="image/*" aria-label="Main Image en" disabled={uploads.mainImgen} onChange={(e) => {
+                    handleImageUpload("mainImgen", e.target.files[0]);
+                    e.target.value = "";
+                  }} />
+                  {uploads.mainImgen && <p role="status">Uploading image…</p>}
+                  {uploadErrors.mainImgen && <p role="alert">{uploadErrors.mainImgen}</p>}
                 </div>
 				
                 <div className="section">
@@ -285,7 +286,12 @@ export default function SingleOffersPost() {
                   <div>
                     {offers?.mainImgru && <img src={offers.mainImgru} alt="Main" className="img-preview" />}
                   </div>
-                  <input type="file" style={{ marginTop: "20px" }} accept="image/*" onChange={(e) => handleImageUpload("mainImgru", e.target.files[0])} />
+                  <input type="file" style={{ marginTop: "20px" }} accept="image/*" aria-label="Main Image ru" disabled={uploads.mainImgru} onChange={(e) => {
+                    handleImageUpload("mainImgru", e.target.files[0]);
+                    e.target.value = "";
+                  }} />
+                  {uploads.mainImgru && <p role="status">Uploading image…</p>}
+                  {uploadErrors.mainImgru && <p role="alert">{uploadErrors.mainImgru}</p>}
                 </div>			
 
 				
@@ -299,10 +305,15 @@ export default function SingleOffersPost() {
                       </div>
                     ))}
                   </div>
-                  <input type="file" style={{ marginTop: "20px" }} accept="image/*" onChange={(e) => handleGalleryUpload(e.target.files[0])} />
+                  <input type="file" style={{ marginTop: "20px" }} accept="image/*" aria-label="Gallery image" disabled={uploads.gallery} onChange={(e) => {
+                    handleImageUpload("gallery", e.target.files[0]);
+                    e.target.value = "";
+                  }} />
+                  {uploads.gallery && <p role="status">Uploading image…</p>}
+                  {uploadErrors.gallery && <p role="alert">{uploadErrors.gallery}</p>}
                 </div>
 
-                <button onClick={handleSubmit} className="btn-submit">
+                <button onClick={handleSubmit} disabled={isUploading} className="btn-submit">
                   {isNewOffers ? "Create Offers" : "Save Changes"}
                 </button>
               </>
