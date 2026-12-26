@@ -1,60 +1,28 @@
-import { getData, createData, updateData, deleteData } from "@/helpers/db.js";
+import { getData } from "@/helpers/db.js";
+import { forwardTestWrite } from "@/helpers/forwardTestWrite";
+
+const allowedMethods = ["GET", "POST", "PUT", "DELETE"];
 
 export default async function handler(req, res) {
-  const { method, query } = req;
-  const { id } = query;
+  const { method, query: { id, alias } } = req;
 
-  switch (method) {
-    case "GET":
-      try {
-        if (query.alias) {
-          const room = await getData(`/offers/alias/${query.alias}`);
-          if (!room) return res.status(404).json({ message: "Offer not found" });
-          return res.status(200).json(room);
-        }
-
-
-        if (id) {
-          // Fetch a single offer by ID
-          const offer = await getData(`/offers/${id}`);
-          if (!offer) return res.status(404).json({ message: "Offer not found" });
-          return res.status(200).json(offer);
-        }
-        // Fetch all offers
-        const offers = await getData("/offers");
-        return res.status(200).json(offers);
-      } catch (error) {
-        return res.status(500).json({ error: error.message });
-      }
-
-    case "POST":
-      try {
-        const newOffer = await createData("/offers", req.body);
-        return res.status(201).json(newOffer);
-      } catch (error) {
-        return res.status(500).json({ error: error.message });
-      }
-
-    case "PUT":
-      try {
-        if (!id) return res.status(400).json({ message: "Offer ID is required" });
-        const updatedOffer = await updateData(`/offers/${id}`, req.body);
-        return res.status(200).json(updatedOffer);
-      } catch (error) {
-        return res.status(500).json({ error: error.message });
-      }
-
-    case "DELETE":
-      try {
-        if (!id) return res.status(400).json({ message: "Offer ID is required" });
-        const deletedOffer = await deleteData(`/offers/${id}`);
-        return res.status(200).json({ message: "Offer deleted successfully", deletedOffer });
-      } catch (error) {
-        return res.status(500).json({ error: error.message });
-      }
-
-    default:
-      res.setHeader("Allow", ["GET", "POST", "PUT", "DELETE"]);
-      res.status(405).end(`Method ${method} Not Allowed`);
+  if (!allowedMethods.includes(method)) {
+    res.setHeader("Allow", allowedMethods);
+    return res.status(405).end();
   }
+  if (id !== undefined && (typeof id !== "string" || !/^[a-f0-9]{24}$/i.test(id))) {
+    return res.status(400).json({ error: "Invalid offer ID." });
+  }
+  if ((method === "PUT" || method === "DELETE") && !id) {
+    return res.status(400).json({ error: "Offer ID is required." });
+  }
+  if (method !== "GET") return forwardTestWrite(req, res, "offers", id);
+
+  if (alias !== undefined && typeof alias !== "string") {
+    return res.status(400).json({ error: "Invalid offer alias." });
+  }
+  const endpoint = alias ? "/offers/alias/" + encodeURIComponent(alias) : id ? "/offers/" + id : "/offers";
+  const data = await getData(endpoint);
+  if (!data) return res.status(alias || id ? 404 : 502).json({ error: "Offer data unavailable." });
+  return res.status(200).json(data);
 }

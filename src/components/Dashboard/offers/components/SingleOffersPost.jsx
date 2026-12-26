@@ -138,6 +138,10 @@ export default function SingleOffersPost() {
   };
 
   const handleSubmit = async () => {
+    if (!offers.mainImg || !offers.alias?.trim()) {
+      alert("Add a main image and an alias before saving.");
+      return;
+    }
     try {
       const method = isNewOffers ? "POST" : "PUT";
       const response = await fetch(`/api/offers${isNewOffers ? "" : `/?id=${offersId}`}`, {
@@ -146,10 +150,13 @@ export default function SingleOffersPost() {
         headers: { "Content-Type": "application/json" },
       });
 
-      if (!response.ok) throw new Error("Failed to save offers post");
+      if (!response.ok) {
+        const failure = await response.json().catch(() => ({}));
+        throw new Error(failure.error || failure.message || "Could not save offer (" + response.status + ").");
+      }
       alert(`Offers ${isNewOffers ? "created" : "updated"} successfully!`);
     } catch (error) {
-      console.error("Error saving offers:", error);
+      alert(error.message);
     }
   }; 
    
@@ -263,6 +270,16 @@ export default function SingleOffersPost() {
                     {offers?.mainImg && <img src={offers.mainImg} alt="Main" className="img-preview" />}
                   </div>
                   <input type="file" style={{ marginTop: "20px" }} accept="image/*" onChange={(e) => handleImageUpload("mainImg", e.target.files[0])} />
+                  <label>
+                    Main image URL
+                    <input
+                      type="url"
+                      placeholder="https://"
+                      className="form-control"
+                      value={offers.mainImg || ""}
+                      onChange={(e) => setOffers((previous) => ({ ...previous, mainImg: e.target.value }))}
+                    />
+                  </label>
                 </div>
 				
                 <div className="section">
