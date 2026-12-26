@@ -31,7 +31,8 @@ export async function forwardTestWrite(req, res, resource, id) {
       const status = response.ok ? 502 : response.status;
       return res.status(status).json({ error: "Backend rejected the request (" + status + ")." });
     }
-    return res.status(response.status).type("json").send(body);
+    res.setHeader("Content-Type", "application/json");
+    return res.status(response.status).send(body);
   } catch {
     return res.status(502).json({ error: "Backend API unavailable." });
   }
