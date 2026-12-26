@@ -270,16 +270,6 @@ export default function SingleOffersPost() {
                     {offers?.mainImg && <img src={offers.mainImg} alt="Main" className="img-preview" />}
                   </div>
                   <input type="file" style={{ marginTop: "20px" }} accept="image/*" onChange={(e) => handleImageUpload("mainImg", e.target.files[0])} />
-                  <label>
-                    Main image URL
-                    <input
-                      type="url"
-                      placeholder="https://"
-                      className="form-control"
-                      value={offers.mainImg || ""}
-                      onChange={(e) => setOffers((previous) => ({ ...previous, mainImg: e.target.value }))}
-                    />
-                  </label>
                 </div>
 				
                 <div className="section">
