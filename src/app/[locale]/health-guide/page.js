@@ -56,7 +56,7 @@ export default async function HealthGuidePage({ params }) {
                       <ul style={{ listStyle: "disc", paddingLeft: "3.5rem", textAlign: "left" }}>
                         {entries.map((disease) => (
                           <li key={disease._id}>
-                            <Link href={guidePath + "/" + encodeURIComponent(disease.alias)}>
+                            <Link href={guidePath + "/" + encodeURIComponent(disease.alias)} className="health-guide-disease-link">
                               {disease.title?.[locale] || disease.title?.hy || disease.alias}
                             </Link>
                           </li>

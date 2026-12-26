@@ -2272,6 +2272,14 @@ border: none;
 margin-top: 0; 
 }
 
+.panel-body a.health-guide-disease-link,
+.panel-body a.health-guide-disease-link:is(:visited, :hover, :focus, :active) {
+  font-size: 17px;
+  color: #242424 !important;
+  -webkit-text-fill-color: #242424 !important;
+  text-decoration: underline;
+}
+
 .panel-body p {
 text-align: left;
 color: #5f5f5f;
