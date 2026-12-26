@@ -1,4 +1,5 @@
 import { getAuth } from "@clerk/nextjs/server";
+import { forwardTestWrite } from "@/helpers/forwardTestWrite";
 
 const serverUrl = process.env.SERVER_URL || "http://localhost:3004";
 const resources = { categories: "dcat", diseases: "disease" };
@@ -26,21 +27,22 @@ export default async function handler(req, res) {
     return res.status(400).json({ error: "Invalid record ID." });
   }
 
+  if (method !== "GET") return forwardTestWrite(req, res, resources[resource], id);
+
   const endpoint = new URL(serverUrl.replace(/\/+$/, "") + "/" + resources[resource]);
-  if (id && method !== "POST") endpoint.pathname += "/" + id;
-  if (categoryId && resource === "diseases" && method === "GET") {
+  if (id) endpoint.pathname += "/" + id;
+  if (categoryId && resource === "diseases") {
     endpoint.searchParams.set("category_id", categoryId);
   }
 
   try {
     const upstream = await fetch(endpoint, {
-      method,
-      headers: { "Content-Type": "application/json" },
-      body: method === "POST" || method === "PUT" ? JSON.stringify(req.body) : undefined,
+      headers: { Accept: "application/json" },
       cache: "no-store",
+      signal: AbortSignal.timeout(10000),
     });
-    res.setHeader("Content-Type", upstream.headers.get("Content-Type") ?? "application/json");
-    return res.status(upstream.status).send(await upstream.text());
+    const data = await upstream.json();
+    return res.status(upstream.status).json(data);
   } catch {
     return res.status(502).json({ error: "The disease API is unavailable." });
   }

@@ -24,8 +24,14 @@ export async function forwardTestWrite(req, res, resource, id) {
       body: method === "DELETE" ? undefined : JSON.stringify(req.body),
       signal: AbortSignal.timeout(10000),
     });
-    res.setHeader("Content-Type", response.headers.get("Content-Type") || "application/json");
-    return res.status(response.status).send(await response.text());
+    const body = await response.text();
+    if (!body) return res.status(response.status).end();
+
+    if (!response.headers.get("Content-Type")?.includes("application/json")) {
+      const status = response.ok ? 502 : response.status;
+      return res.status(status).json({ error: "Backend rejected the request (" + status + ")." });
+    }
+    return res.status(response.status).type("json").send(body);
   } catch {
     return res.status(502).json({ error: "Backend API unavailable." });
   }
