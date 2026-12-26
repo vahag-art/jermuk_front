@@ -46,6 +46,31 @@ const currentLocale = supportedLocales.includes(firstSegment) ? firstSegment : "
     fetchOffers();
   }, []);
 
+  function gImg(offers, currentLocale) {
+	  
+	  
+	    let img ;
+
+  switch (currentLocale) {
+    case "en":
+      img = offers.mainImgen ? offers.mainImgen : offers.mainImg;
+      break;
+
+    case "ru":
+      img = offers.mainImgru ? offers.mainImgru : offers.mainImg;
+      break;
+	  
+    default:
+    case "hy":
+      img = offers.mainImg;
+      break;
+
+
+  }
+	  
+	  return img;
+  }
+
   return (
     <>
       {/* Fullscreen Loader */}
@@ -77,7 +102,7 @@ const currentLocale = supportedLocales.includes(firstSegment) ? firstSegment : "
           <Hero />
           <Lines />
           <Myoffers />
-		  <Content descriptionHtml={offers[0]?.description[currentLocale]} gallery={offers[0].gallery}  img={offers[0].mainImg} offer={offers[0]} title={offers[0]?.title[currentLocale]}/>
+		  <Content descriptionHtml={offers[0]?.description[currentLocale]} gallery={offers[0].gallery}  img={ gImg(offers[0], currentLocale) } offer={offers[0]} title={offers[0]?.title[currentLocale]}/>
 		  <Otheroffers3 curr_alias={offers[0].alias}/>
 		  {/**/}
 		  {/*<Offers offers={offers} />*/}
